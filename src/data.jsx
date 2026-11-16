@@ -34,6 +34,7 @@ const PROFILE = {
 const TECH = [
     { name: "Unity", note: { en: "Game Engine", tr: "Oyun Motoru" } },
     { name: "C#", note: { en: "Programming Language", tr: "Programlama Dili" } },
+    { name: "Claude Code & Codex", note: { en: "AI agents", tr: "AI agent'ları" } },
     { name: "Zenject", note: { en: "DI framework", tr: "DI Framework" } },
     { name: "DOTween", note: { en: "Animation", tr: "Animasyon" } },
     { name: "UniTask", note: { en: "Async Programming", tr: "Async Programlama" } },
@@ -48,8 +49,8 @@ const GAMES = [
         title: "UFC: Manager (Arvis Games)",
         year: "2026",
         tagline: {
-            en: `Build your UFC team, train your athletes, and fight your way to the top, live on the App Store.`,
-            tr: `UFC takımını kur, sporcularını çalıştır ve dövüşerek zirveye çık, App Store'da yayında.`,
+            en: `Build your UFC team, train your athletes, and fight your way to the top. Released on the App Store.`,
+            tr: `UFC takımını kur, sporcularını çalıştır ve dövüşerek zirveye çık. App Store'da yayınlandı.`,
         },
         description: {
             en: `A licensed UFC management game for iOS, published by Rollic Games and built in Unity 6. Co-developed the core combat engine, built the fight animation system, helped develop the meta game (move management, progression, reward flows), and extended the seeded simulator used for balancing.`,
@@ -227,14 +228,14 @@ const UI = {
         about: {
             eyebrow: "About",
             title: ``,
-            p1: `I'm a <span class="hl">Unity Game Developer</span> at Arvis Games, working on the gameplay systems for the licensed iOS game <span class="hl">UFC: Manager</span>, published by Rollic Games.`,
+            p1: `I'm a <span class="hl">Unity Game Developer</span> at Arvis Games, currently the main gameplay developer on an unannounced mobile title. Before that, I built the combat and animation systems of the licensed iOS game <span class="hl">UFC: Manager</span>, published by Rollic Games. I work <span class="hl">AI-native</span> with Claude Code and Codex.`,
             p2: `I graduated from Istanbul Aydın University's <span class="hl">Software Engineering</span> department with a 3.37 GPA.`,
             meta: [
                 { k: "Role", v: "Unity Game Developer" },
                 { k: "Studio", v: "Arvis Games", accent: true },
                 { k: "Education", v: "Software Eng. · Istanbul Aydın Uni." },
                 { k: "Based in", v: "İstanbul, Türkiye" },
-                { k: "Focus", v: "Gameplay systems · C# architecture · Clean Code" },
+                { k: "Focus", v: "Gameplay systems · AI-native workflow · C# architecture" },
             ],
             stack: "~/ stack",
             downloadCv: "Download Résumé",
@@ -274,14 +275,14 @@ const UI = {
         about: {
             eyebrow: "Hakkımda",
             title: ``,
-            p1: `<span class="hl">Arvis Games'te Unity Oyun Geliştiricisi</span> olarak, Rollic Games tarafından yayınlanan lisanslı iOS oyunu <span class="hl">UFC: Manager</span>'ın oynanış sistemleri üzerinde çalışıyorum.`,
+            p1: `<span class="hl">Arvis Games'te Unity Oyun Geliştiricisi</span> olarak çalışıyorum; şu an duyurulmamış bir mobil oyunun ana gameplay geliştiricisiyim. Öncesinde Rollic Games'in yayınladığı lisanslı iOS oyunu <span class="hl">UFC: Manager</span>'ın combat ve animasyon sistemlerini geliştirdim. Claude Code ve Codex ile <span class="hl">AI-native</span> çalışıyorum.`,
             p2: `İstanbul Aydın Üniversitesi <span class="hl">Yazılım Mühendisliği</span> bölümünden 3.37 ortalama ile mezun oldum.`,
             meta: [
                 { k: "Rol", v: "Unity Oyun Geliştiricisi" },
                 { k: "Stüdyo", v: "Arvis Games", accent: true },
                 { k: "Okul", v: "Yazılım Müh. - İstanbul Aydın Üni." },
                 { k: "Konum", v: "İstanbul, Türkiye" },
-                { k: "Odak", v: "Oynanış sistemleri - C# mimarisi - Temiz Kod" },
+                { k: "Odak", v: "Oynanış sistemleri - AI-native iş akışı - C# mimarisi" },
             ],
             stack: "~/ stack",
             downloadCv: "CV İndir",
