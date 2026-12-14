@@ -425,6 +425,9 @@
 }
 .card:not(.featured) .card-media { aspect-ratio: 16 / 10; }
 .card.featured .card-media { flex: 1.15; min-height: 420px; }
+@media (min-width: 941px) {
+  .card.featured.flip { flex-direction: row-reverse; }
+}
 /* direct-child only: the phone-stage images (nested) keep their own motion */
 .card-media > img {
   width: 100%; height: 100%; object-fit: cover;
@@ -596,6 +599,20 @@
 }
 .card-icon-link:hover { color: var(--accent); border-color: var(--accent); }
 .featured-actions { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+/* ---- game jams: compact grid under the featured cards ---- */
+.jams-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 60px 0 22px; }
+.jams-title { font-size: 26px; }
+.jams-note { font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); }
+.jam-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.jam-card { border-radius: 14px; }
+.jam-media { position: relative; }
+.jam-card .card-badge { top: 10px; right: 10px; font-size: 11px; padding: 4px 10px; gap: 4px; }
+.jam-card .card-body { padding: 16px 16px 16px; gap: 8px; flex: 1; }
+.jam-card .card-meta-top { display: block; font-size: 11.5px; line-height: 1.45; margin-top: -4px; }
+.jam-card .card-title { font-size: 18px; }
+.jam-card .card-tagline { font-size: 14px; }
+.jam-card .card-foot { margin-top: auto; padding-top: 4px; gap: 8px; flex-wrap: nowrap; }
 .status-pill {
   font-family: var(--font-mono); font-size: 12px;
   color: var(--text);
@@ -616,8 +633,7 @@
   overflow: hidden;
 }
 .contact h2 { font-size: clamp(36px, 5.5vw, 64px); letter-spacing: -0.03em; }
-.contact-lead { color: var(--muted); font-size: 20px; margin: 18px auto 36px; max-width: 44ch; }
-.contact-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.contact-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 .contact-socials { display: flex; gap: 12px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
 .social-link {
   display: inline-flex; align-items: center; gap: 9px;
@@ -643,11 +659,15 @@
 .ico-sm { width: 15px; height: 15px; }
 
 /* ---------- RESPONSIVE ---------- */
+@media (max-width: 1180px) {
+  .jam-grid { grid-template-columns: repeat(3, 1fr); }
+}
 @media (max-width: 940px) {
   .hero-two { grid-template-columns: 1fr; gap: 40px; }
   .terminal, .collage, .wall, .playground { display: none; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .proj-grid { grid-template-columns: 1fr; }
+  .jam-grid { grid-template-columns: repeat(2, 1fr); }
   .card.featured { flex-direction: column; }
   .card.featured .card-media { min-height: 280px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -663,4 +683,15 @@
   .stats { grid-template-columns: 1fr 1fr; }
   .stat-value { font-size: 28px; }
   body { font-size: 16px; }
+}
+@media (max-width: 560px) {
+  .jams-head { margin-top: 44px; }
+  .jam-grid { grid-template-columns: 1fr; gap: 12px; }
+  .jam-card { flex-direction: row; align-items: flex-start; }
+  /* inset 16:10 thumbnail, so the art is never cropped to the card's height */
+  .jam-media { flex: 0 0 40%; margin: 12px 0 12px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .jam-card .card-media { width: 100%; border-radius: 10px; }
+  .jam-card .card-media::after { display: none; }
+  .jam-card .card-badge { position: static; font-size: 10.5px; padding: 4px 9px; border-radius: 8px; }
+  .jam-card .card-body { min-width: 0; align-self: stretch; padding: 12px 14px; gap: 6px; }
 }

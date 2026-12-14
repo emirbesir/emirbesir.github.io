@@ -53,8 +53,8 @@ const GAMES = [
             tr: `UFC takımını kur, sporcularını çalıştır ve dövüşerek zirveye çık. App Store'da yayınlandı.`,
         },
         description: {
-            en: `A licensed UFC management game for iOS, published by Rollic Games and built in Unity 6. Co-developed the core combat engine, built the fight animation system, helped develop the meta game (move management, progression, reward flows), and extended the seeded simulator used for balancing.`,
-            tr: `Rollic Games tarafından yayınlanan ve Unity 6 ile geliştirilen lisanslı bir UFC menajerlik oyunu. Temel dövüş motorunun geliştirilmesinde birlikte çalıştım, dövüş animasyon sistemini geliştirdim; meta oyunun (move yönetimi, ilerleyiş, ödül akışları) geliştirilmesine yardımcı oldum ve balancing için kullanılan seeded simülatörü genişlettim.`,
+            en: `A licensed UFC management game. I co-developed the combat engine, built the fight animation system, helped build the meta game and the FTUE, and made balancing tools for the game designer.`,
+            tr: `Lisanslı bir UFC menajerlik oyunu. Dövüş motorunun geliştirilmesinde çalıştım, dövüş animasyon sistemini kurdum, meta oyunun ve FTUE'nin geliştirilmesine yardımcı oldum, game designer için balancing araçları yazdım.`,
         },
         role: { en: "Gameplay & UI engineering", tr: "Oynanış ve UI geliştirme" },
         genre: { en: "Sports / Management", tr: "Spor / Menajerlik" },
@@ -82,6 +82,42 @@ const GAMES = [
         accentTag: { en: "Management", tr: "Menajerlik" },
     },
     {
+        id: "snap-shot",
+        title: "Snap-Shot (Arvis Games)",
+        year: "2026",
+        tagline: {
+            en: `Turn-based PvP duels where you steer your bullet mid-flight. Released on the App Store.`,
+            tr: `Mermini havada yönlendirdiğin sıra tabanlı PvP düelloları. App Store'da yayınlandı.`,
+        },
+        description: {
+            en: `A turn-based PvP shooter. As the main developer, I built 20 weapons that each behave differently, the match simulation that runs independent of Unity, the meta game and the FTUE.`,
+            tr: `Sıra tabanlı bir PvP nişancı oyunu. Ana geliştirici olarak her biri farklı davranan 20 silahı, Unity'den bağımsız maç simülasyonunu, meta oyunu ve FTUE'yi geliştirdim.`,
+        },
+        role: { en: "Main developer: gameplay, meta & tools", tr: "Ana geliştirici: oynanış, meta ve araçlar" },
+        genre: { en: "Action / PvP", tr: "Aksiyon / PvP" },
+        team: "Arvis Games",
+        event: null,
+        platforms: ["iOS"],
+        status: "Released",
+        badge: null,
+        image: "assets/images/snapshot/snapshot_app_icon.webp",
+        screens: {
+            side: ["assets/images/snapshot/snapshot_leaderboard.webp", "assets/images/snapshot/snapshot_league.webp"],
+            center: [
+                "assets/images/snapshot/snapshot_match.webp",
+                "assets/images/snapshot/snapshot_home.webp",
+                "assets/images/snapshot/snapshot_armory.webp",
+                "assets/images/snapshot/snapshot_shop.webp",
+            ],
+        },
+        icon: "assets/images/snapshot/snapshot_icon.webp",
+        link: "https://apps.apple.com/us/app/snap-shot/id6827942448",
+        code: null,
+        trailer: null,
+        featured: true,
+        accentTag: { en: "PvP Shooter", tr: "PvP Nişancı" },
+    },
+    {
         id: "check-and-defend",
         title: "Check & Defend",
         year: "2026",
@@ -104,7 +140,7 @@ const GAMES = [
         link: "https://yunusturna.itch.io/checkanddefend",
         code: null,
         trailer: "https://www.youtube.com/watch?v=a3mRolhcuOs",
-        featured: true,
+        featured: false,
         accentTag: { en: "Strategy", tr: "Strateji" },
     },
     {
@@ -177,7 +213,7 @@ const GAMES = [
         event: "GameDev.tv Halloween Jam 2025",
         platforms: ["PC"],
         status: "Released",
-        badge: { en: "Top 10 in Mechanics", tr: "Mekanikler kategorisinde 10.luk" },
+        badge: null,
         image: "assets/images/the_last_jack_thumb.jpg",
         link: "https://calippooo.itch.io/the-last-jack",
         code: "https://github.com/emirbesir/the-last-jack",
@@ -228,7 +264,7 @@ const UI = {
         about: {
             eyebrow: "About",
             title: ``,
-            p1: `I'm a <span class="hl">Unity Game Developer</span> at Arvis Games, currently the main gameplay developer on an unannounced mobile title. Before that, I built the combat and animation systems of the licensed iOS game <span class="hl">UFC: Manager</span>, published by Rollic Games. I work <span class="hl">AI-native</span> with Claude Code and Codex.`,
+            p1: `I'm a <span class="hl">Unity Game Developer</span> at Arvis Games, working on mobile game projects.`,
             p2: `I graduated from Istanbul Aydın University's <span class="hl">Software Engineering</span> department with a 3.37 GPA.`,
             meta: [
                 { k: "Role", v: "Unity Game Developer" },
@@ -250,11 +286,12 @@ const UI = {
             code: "Code",
             play: "Play",
             watch: "Watch",
+            jamsTitle: "Game jams",
+            jamsNote: "5 games",
         },
         contact: {
             eyebrow: "Contact",
             title: "Want to get in touch?",
-            lead: "I'm always up for a fun collaboration or a chat about game development.",
             cv: "Résumé",
         },
         footer: {
@@ -275,7 +312,7 @@ const UI = {
         about: {
             eyebrow: "Hakkımda",
             title: ``,
-            p1: `<span class="hl">Arvis Games'te Unity Oyun Geliştiricisi</span> olarak çalışıyorum; şu an duyurulmamış bir mobil oyunun ana gameplay geliştiricisiyim. Öncesinde Rollic Games'in yayınladığı lisanslı iOS oyunu <span class="hl">UFC: Manager</span>'ın combat ve animasyon sistemlerini geliştirdim. Claude Code ve Codex ile <span class="hl">AI-native</span> çalışıyorum.`,
+            p1: `<span class="hl">Arvis Games'te Unity Oyun Geliştiricisi</span> olarak mobil oyun projelerinde çalışıyorum.`,
             p2: `İstanbul Aydın Üniversitesi <span class="hl">Yazılım Mühendisliği</span> bölümünden 3.37 ortalama ile mezun oldum.`,
             meta: [
                 { k: "Rol", v: "Unity Oyun Geliştiricisi" },
@@ -297,11 +334,12 @@ const UI = {
             code: "Kod",
             play: "Oyna",
             watch: "İzle",
+            jamsTitle: "Game jam oyunları",
+            jamsNote: "5 oyun",
         },
         contact: {
             eyebrow: "İletişim",
             title: "İletişime geçmek ister misiniz?",
-            lead: "Eğlenceli bir iş birliğine ya da oyun geliştirme sohbetine her zaman varım.",
             cv: "CV",
         },
         footer: {

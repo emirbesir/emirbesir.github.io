@@ -554,11 +554,11 @@ function PhoneStage({ g }) {
     );
 }
 
-function ProjectCard({ g, ui }) {
+function ProjectCard({ g, ui, flip }) {
     const open = () => window.open(g.link, "_blank", "noopener");
     const isAppStore = (g.link || "").includes("apps.apple.com");
     return (
-        <article className={"card reveal" + (g.featured ? " featured" : "")} onClick={open}
+        <article className={"card reveal" + (g.featured ? " featured" : "") + (flip ? " flip" : "")} onClick={open}
             role="link" tabIndex={0}
             onKeyDown={(e) => { if (e.key === "Enter") open(); }}>
             <div className="card-media">
@@ -616,6 +616,45 @@ function ProjectCard({ g, ui }) {
     );
 }
 
+function JamCard({ g, ui }) {
+    const open = () => window.open(g.link, "_blank", "noopener");
+    // Most event names already carry the year; add it only where they don't.
+    const meta = g.event ? (/\d{4}/.test(g.event) ? g.event : g.event + " " + g.year) : g.year;
+    return (
+        <article className="card jam-card reveal" onClick={open}
+            role="link" tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter") open(); }}>
+            {/* badge sits beside the media (not inside it) so phones can drop it under the thumbnail */}
+            <div className="jam-media">
+                <div className="card-media">
+                    <img src={g.image} alt={g.title + " - game art"} loading="lazy" />
+                </div>
+                {g.badge && <span className="card-badge">🏆 {g.badge}</span>}
+            </div>
+            <div className="card-body">
+                <h3 className="card-title">{g.title}</h3>
+                <div className="card-meta-top">{meta}</div>
+                <p className="card-tagline">{g.tagline}</p>
+                <div className="card-foot">
+                    {g.code && (
+                        <a className="card-icon-link" href={g.code} target="_blank" rel="noopener"
+                            onClick={(e) => e.stopPropagation()} aria-label="View source on GitHub" title="Source">
+                            <Icon.github cls="ico-sm" />
+                        </a>
+                    )}
+                    {g.trailer && (
+                        <a className="card-icon-link" href={g.trailer} target="_blank" rel="noopener"
+                            onClick={(e) => e.stopPropagation()} aria-label={ui.watchTrailer} title={ui.watchTrailer}>
+                            <Icon.play cls="ico-sm" />
+                        </a>
+                    )}
+                    <span className="card-link">{ui.play} <Icon.arrow /></span>
+                </div>
+            </div>
+        </article>
+    );
+}
+
 function Projects({ content }) {
     const U = content.UI.projects;
     return (
@@ -627,7 +666,16 @@ function Projects({ content }) {
                     <p className="section-lead">{U.lead}</p>
                 </div>
                 <div className="proj-grid">
-                    {content.GAMES.map((g) => <ProjectCard key={g.id} g={g} ui={U} />)}
+                    {content.GAMES.filter((g) => g.featured).map((g, i) => (
+                        <ProjectCard key={g.id} g={g} ui={U} flip={i % 2 === 1} />
+                    ))}
+                </div>
+                <div className="jams-head reveal">
+                    <h3 className="jams-title">{U.jamsTitle}</h3>
+                    <span className="jams-note">{U.jamsNote}</span>
+                </div>
+                <div className="jam-grid">
+                    {content.GAMES.filter((g) => !g.featured).map((g) => <JamCard key={g.id} g={g} ui={U} />)}
                 </div>
             </div>
         </section>
@@ -645,7 +693,6 @@ function Contact({ content }) {
                 <div className="contact-card reveal">
                     <span className="eyebrow"><span className="slashes">//</span> {U.eyebrow}</span>
                     <h2 style={{ marginTop: 16 }}>{U.title}</h2>
-                    <p className="contact-lead">{U.lead}</p>
                     <div className="contact-cta">
                         <a className="btn btn-primary" href={"mailto:" + P.email}>
                             <Icon.mail cls="ico-sm" /> {P.email}
@@ -664,8 +711,6 @@ function Contact({ content }) {
                     <span>{F.text}</span>
                     <div className="footer-links">
                         <a href="#home">{F.top}</a>
-                        <a href={P.links.github} target="_blank" rel="noopener">GitHub</a>
-                        <a href={P.links.itch} target="_blank" rel="noopener">itch.io</a>
                     </div>
                 </footer>
             </div>
